@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CommuBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CommuBot Dashboard</div>
+        <div class="user-profile">
+            <span style="font-weight: 600;">{{ user.username }}</span>
+            <img src="{{ user.avatar_url or 'https://cdn.discordapp.com/embed/avatars/0.png' }}" alt="Avatar" class="user-avatar">
+            <a href="{{ url_for('logout') }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Déconnexion</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <h1>Vos Serveurs</h1>
+        <p>Sélectionnez un serveur à gérer. Seuls les serveurs où vous êtes administrateur s'affichent ici.</p>
+        
+        <div class="server-grid">
+            {% for guild in guilds %}
+            <div class="server-card">
+                {% if guild.icon_url %}
+                <img src="{{ guild.icon_url }}" alt="{{ guild.name }}" class="server-icon" style="object-fit: cover;">
+                {% else %}
+                <div class="server-icon">{{ guild.name[0] }}</div>
+                {% endif %}
+                <h3 style="margin-bottom: 1rem; font-weight: 600;">{{ guild.name }}</h3>
+                <!-- Pour l'instant on met un lien factice, la config spécifique se fera plus tard -->
+                <button class="btn" style="width: 100%;">Configurer</button>
+            </div>
+            {% else %}
+            <div class="glass-panel" style="grid-column: 1 / -1; text-align: center;">
+                <p style="margin: 0;">Vous n'avez pas la permission d'administrateur sur aucun serveur.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
